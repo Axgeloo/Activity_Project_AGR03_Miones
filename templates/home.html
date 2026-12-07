@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Home | AGR-03 NPK Synergy Ratios{% endblock %}
+{% block content %}
+<section class="hero hero-home p-4 p-lg-5 rounded-4 mb-4">
+  <div class="eyebrow">ENGINEERING RESEARCH APPLICATION · TOPIC ID AGR-03</div>
+  <h1 class="display-5 fw-bold mt-3">NPK Synergy Ratios</h1>
+  <p class="lead mt-3 mb-4">A data-analysis application for examining nitrogen, phosphorus, and potassium patterns across documented crop classes.</p>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-primary btn-lg" href="{{ url_for('signup') }}">Create an account</a>
+    <a class="btn btn-outline-primary btn-lg" href="{{ url_for('login') }}">Sign in</a>
+    <a class="btn btn-outline-secondary btn-lg" href="{{ url_for('about') }}">Read methodology</a>
+  </div>
+</section>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-7">
+    <section class="card panel-card h-100">
+      <div class="card-body p-4">
+        <div class="eyebrow">ENGINEERING PROBLEM</div>
+        <h2 class="h4 mt-2">Understanding nutrient patterns consistently</h2>
+        <p class="mb-0">Crop datasets may contain N, P, and K measurements recorded across different crop classes. Comparing the nutrients can be difficult when records need cleaning, units are unclear, or ratios and group patterns are calculated manually. This application organizes those tasks into a repeatable analysis workflow while identifying zero-denominator cases and preserving unit information.</p>
+      </div>
+    </section>
+  </div>
+  <div class="col-lg-5">
+    <section class="card panel-card h-100">
+      <div class="card-body p-4">
+        <div class="eyebrow">APPLICATION PURPOSE</div>
+        <h2 class="h4 mt-2">A protected research workspace</h2>
+        <p class="mb-0">The app allows registered users to review dataset summaries, inspect cleaned records, compare crop groups, and view NPK distributions, ratios, and correlations. It is intended for descriptive research—not for prescribing fertilizer rates.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="row g-3">
+  <div class="col-md-4"><div class="feature-tile"><span class="feature-number">01</span><h3 class="h5">Clean and review</h3><p>Validate required NPK and crop-group fields and inspect retained records.</p></div></div>
+  <div class="col-md-4"><div class="feature-tile"><span class="feature-number">02</span><h3 class="h5">Calculate and compare</h3><p>Calculate N:P, N:K, and P:K ratios and compare descriptive crop-group statistics.</p></div></div>
+  <div class="col-md-4"><div class="feature-tile"><span class="feature-number">03</span><h3 class="h5">Visualize patterns</h3><p>Explore NPK distributions, Pearson correlations, and animated crop-group comparisons.</p></div></div>
+</section>
+<div class="alert alert-warning mt-4 mb-0"><strong>Research limitation:</strong> Associations and ratios describe patterns in the dataset. They do not establish nutrient synergy, cause and effect, or optimal fertilizer application rates.</div>
+{% endblock %}

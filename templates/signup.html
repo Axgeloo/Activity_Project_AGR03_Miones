@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Sign Up | AGR-03 NPK Synergy Ratios{% endblock %}
+{% block content %}
+<div class="auth-shell">
+  <section class="auth-card card panel-card animate-in">
+    <div class="auth-side auth-side-register">
+      <div class="eyebrow text-white-50">AGR-03 RESEARCH WORKSPACE</div>
+      <h1 class="display-6 fw-bold mt-3">Create your account</h1>
+      <p class="mb-0">Register to access the protected NPK research dashboard and dataset analysis tools.</p>
+      <div class="auth-orbit orbit-one"></div><div class="auth-orbit orbit-two"></div>
+    </div>
+    <div class="auth-form-wrap">
+      <h2 class="h3 mb-1">Sign Up</h2>
+      <p class="text-secondary mb-4">All fields are required.</p>
+      <form method="post" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="mb-3">
+          <label class="form-label" for="email">Email address</label>
+          <input class="form-control" id="email" name="email" type="email" value="{{ email }}" autocomplete="email" required maxlength="254" placeholder="name@example.com">
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-control" id="password" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Create a password">
+          <div class="form-text">8–256 characters, including uppercase, lowercase, and a number.</div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="confirm_password">Confirm password</label>
+          <input class="form-control" id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required minlength="8" placeholder="Enter the same password again">
+        </div>
+        <button class="btn btn-primary w-100 btn-lg" type="submit">Create account</button>
+      </form>
+      <p class="small text-secondary mt-4 mb-0">Already registered? <a href="{{ url_for('login') }}">Sign in here</a>.</p>
+    </div>
+  </section>
+</div>
+{% endblock %}

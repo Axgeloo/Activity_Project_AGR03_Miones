@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}About and Methodology | AGR-03 NPK Synergy Ratios{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <div class="eyebrow">PROJECT DOCUMENTATION</div>
+  <h1 class="h2 mt-1">About / Methodology</h1>
+  <p class="text-secondary">Dataset source, processing workflow, application features, and research limitations.</p>
+</div>
+
+<section class="card panel-card mb-3"><div class="card-body p-4">
+  <h2 class="h5">Project and engineering problem</h2>
+  <p class="mb-0">AGR-03 NPK Synergy Ratios examines nitrogen (N), phosphorus (P), and potassium (K) patterns across documented crop classes. The engineering problem is to create a repeatable workflow for validating nutrient records, documenting measurement units, calculating pairwise ratios, and presenting group patterns using statistical summaries and visualizations.</p>
+</div></section>
+
+<section class="card panel-card mb-3"><div class="card-body p-4">
+  <h2 class="h5">Dataset source</h2>
+  <p>The suggested source is the <a href="https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset" target="_blank" rel="noopener">Crop Recommendation Dataset on Kaggle</a>. The commonly circulated CSV contains N, P, K, temperature, humidity, pH, rainfall, and a crop label. Confirm the version, license, provenance, and measurement-unit metadata for the exact file used in the study. The CSV header alone does not prove the units.</p>
+  <p class="mb-0">Synthetic demonstration data included with the software are for interface testing only and must not be described as empirical observations.</p>
+</div></section>
+
+<section class="card panel-card mb-3"><div class="card-body p-4">
+  <h2 class="h5">Processing steps</h2>
+  <ol class="mb-0">
+    <li>Read the CSV and standardize recognized column names.</li>
+    <li>Require N, P, K, and a crop or sample-group field.</li>
+    <li>Convert NPK values to numeric values; remove rows with missing/non-numeric NPK, missing crop labels, or negative NPK values.</li>
+    <li>Preserve a reported unit column or allow a unit override only when verified from source documentation.</li>
+    <li>Calculate N:P, N:K, and P:K. A zero denominator produces an undefined value rather than zero or infinity.</li>
+    <li>Summarize distributions, descriptive statistics, crop-group means, and Pearson correlations.</li>
+    <li>Display the cleaned preview and comparison tables to signed-in users.</li>
+  </ol>
+</div></section>
+
+<section class="card panel-card mb-3"><div class="card-body p-4">
+  <h2 class="h5">Ratio definitions</h2>
+  <p><strong>N:P</strong> = N divided by P; <strong>N:K</strong> = N divided by K; <strong>P:K</strong> = P divided by K.</p>
+  <p class="mb-0">Pairwise ratios are dimensionless only when both values use compatible units. When the denominator is zero, the ratio is undefined. If N + P + K is zero, percentage shares are also undefined.</p>
+</div></section>
+
+<section class="card note-card mb-3"><div class="card-body p-4">
+  <h2 class="h5">Limitations and engineering interpretation</h2>
+  <ul class="mb-0">
+    <li>Correlation represents statistical association, not causation.</li>
+    <li>Observed crop-group patterns do not demonstrate nutrient synergy or nutrient interaction mechanisms.</li>
+    <li>The dataset may not represent local soil, climate, cultivar, growth stage, or field management conditions.</li>
+    <li>The application does not calculate optimal fertilizer rates or provide fertilizer recommendations.</li>
+    <li>Reliable agronomic recommendations require locally relevant field experiments, soil tests, and qualified agronomic interpretation.</li>
+  </ul>
+</div></section>
+
+<section class="card panel-card"><div class="card-body p-4">
+  <h2 class="h5">Application features</h2>
+  <p class="mb-0">The app provides account registration and authentication, a protected research dashboard, protected data and analysis views, CSV upload, crop-group filtering, methodology documentation, hashed password storage, and sign-out with session invalidation.</p>
+</div></section>
+{% endblock %}

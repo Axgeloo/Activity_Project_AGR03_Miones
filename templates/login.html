@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Sign In | AGR-03 NPK Synergy Ratios{% endblock %}
+{% block content %}
+<div class="auth-shell">
+  <section class="auth-card card panel-card animate-in">
+    <div class="auth-side auth-side-login">
+      <div class="eyebrow text-white-50">TOPIC ID · AGR-03</div>
+      <h1 class="display-6 fw-bold mt-3">Welcome back</h1>
+      <p class="mb-0">Sign in to review the NPK results, cleaned dataset, and crop-group comparisons.</p>
+      <div class="auth-orbit orbit-one"></div><div class="auth-orbit orbit-two"></div>
+    </div>
+    <div class="auth-form-wrap">
+      <h2 class="h3 mb-1">Sign In</h2>
+      <p class="text-secondary mb-4">Enter your registered email and password.</p>
+      <form method="post" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="mb-3">
+          <label class="form-label" for="email">Email address</label>
+          <input class="form-control" id="email" name="email" type="email" value="{{ email }}" autocomplete="username" required placeholder="name@example.com">
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required placeholder="Your password">
+        </div>
+        <button class="btn btn-primary w-100 btn-lg" type="submit">Sign in to dashboard</button>
+      </form>
+      <p class="small text-secondary mt-4 mb-0">No account yet? <a href="{{ url_for('signup') }}">Create an account</a>.</p>
+    </div>
+  </section>
+</div>
+{% endblock %}

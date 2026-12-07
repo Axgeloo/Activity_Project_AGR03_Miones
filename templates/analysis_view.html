@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Dataset and Analysis | AGR-03 NPK Synergy Ratios{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <div class="eyebrow">AUTHENTICATED DATA VIEW</div>
+  <h1 class="h2 mt-1">Dataset or Analysis View</h1>
+  <p class="text-secondary mb-0">Inspect cleaned records, review data cleaning, and compare crop groups.</p>
+</div>
+
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+{% if view_data %}
+  {% if view_data.is_demo %}<div class="alert alert-warning"><strong>Demo mode:</strong> The current dataset is synthetic and is shown only to demonstrate the app. Upload the documented research dataset for actual results.</div>{% endif %}
+
+  <section class="card panel-card mb-4">
+    <div class="card-body p-4">
+      <h2 class="h5">Unique crop-group filter</h2>
+      <p class="small text-secondary">Choose one crop label from the unique values in the loaded dataset, or display all groups.</p>
+      <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label" for="crop">Crop / sample group</label>
+          <select class="form-select" id="crop" name="crop">
+            <option value="All crop groups" {% if selected_crop == 'All crop groups' %}selected{% endif %}>All crop groups</option>
+            {% for crop in crop_options %}<option value="{{ crop }}" {% if selected_crop == crop %}selected{% endif %}>{{ crop }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="unit">Reported unit</label>
+          <select class="form-select" id="unit" name="unit">
+            {% for unit in units %}<option value="{{ unit }}" {% if selected_unit == unit %}selected{% endif %}>{{ unit }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4"><button class="btn btn-primary w-100" type="submit">Apply filters</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="mb-4">
+    <h2 class="h4 mb-3">Cleaning summary</h2>
+    <div class="row g-3">
+      <div class="col-6 col-lg-3"><div class="metric-card"><span>Original rows</span><strong>{{ view_data.raw_rows }}</strong></div></div>
+      <div class="col-6 col-lg-3"><div class="metric-card"><span>Valid rows retained</span><strong>{{ view_data.valid_rows }}</strong></div></div>
+      <div class="col-6 col-lg-3"><div class="metric-card"><span>Rows removed</span><strong>{{ view_data.removed_rows }}</strong></div></div>
+      <div class="col-6 col-lg-3"><div class="metric-card"><span>Unique crop groups</span><strong>{{ view_data.crop_count }}</strong></div></div>
+    </div>
+    <p class="small text-secondary mt-2 mb-0">Cleaning removes records with missing/non-numeric NPK values, missing crop labels, or negative NPK values. Zero values are retained; a zero denominator makes the corresponding ratio undefined.</p>
+  </section>
+
+  <section class="card panel-card mb-4">
+    <div class="card-body">
+      <div class="d-flex justify-content-between flex-wrap gap-2"><h2 class="h5">Cleaned-data preview</h2><span class="badge text-bg-light border">{{ view_data.rows }} rows in current filter</span></div>
+      <div class="table-responsive">{{ view_data.preview_table|safe }}</div>
+      <p class="small text-secondary mb-0">Preview displays up to 25 cleaned records. The full cleaned dataset is used for the dashboard calculations.</p>
+    </div>
+  </section>
+
+  <section class="card panel-card mb-4">
+    <div class="card-body">
+      <h2 class="h5">Numerical results for selected group</h2>
+      <div class="table-responsive">{{ view_data.numerical_table|safe }}</div>
+    </div>
+  </section>
+
+  <section class="card panel-card mb-4">
+    <div class="card-body">
+      <h2 class="h5">Crop-group comparison</h2>
+      <div class="table-responsive">{{ view_data.comparison_table|safe }}</div>
+      <p class="small text-secondary mb-0">Group means and ratios are descriptive summaries, not recommended nutrient targets.</p>
+    </div>
+  </section>
+
+  <section class="card note-card mb-4">
+    <div class="card-body">
+      <h2 class="h5">Zero-denominator review</h2>
+      <p class="mb-1">Rows with P = 0 (undefined N:P): <strong>{{ view_data.zero_denominator_counts['N:P'] }}</strong></p>
+      <p class="mb-1">Rows with K = 0 (undefined N:K and P:K): <strong>{{ view_data.zero_denominator_counts['N:K'] }}</strong></p>
+      <p class="mb-0">Rows with N + P + K = 0 (undefined percentage shares): <strong>{{ view_data.zero_total_count }}</strong></p>
+    </div>
+  </section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Research Dashboard | AGR-03 NPK Synergy Ratios{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+  <div>
+    <div class="eyebrow">AUTHENTICATED RESEARCH WORKSPACE</div>
+    <h1 class="h2 mt-1 mb-1">Research Dashboard</h1>
+    <p class="text-secondary mb-0">NPK summaries, statistical results, and research visualizations.</p>
+  </div>
+  {% if meta.get('source_name') %}<span class="badge rounded-pill text-bg-light border">{{ meta.get('source_name') }}</span>{% endif %}
+</div>
+
+{% if error %}
+  <div class="alert alert-danger"><strong>Dashboard error:</strong> {{ error }}</div>
+{% endif %}
+
+{% if dashboard %}
+  {% if meta.get('is_demo') %}
+    <div class="alert alert-warning"><strong>Synthetic demo dataset:</strong> These records are for software testing only. They are not approved empirical research observations and must not be used as actual findings. Upload the dataset documented in your research paper before reporting results.</div>
+  {% endif %}
+
+  <section class="card panel-card mb-4">
+    <div class="card-body p-4">
+      <div class="d-flex justify-content-between flex-wrap gap-2 align-items-start">
+        <div>
+          <h2 class="h5">Dataset selection</h2>
+          <p class="text-secondary small mb-0">Upload a documented CSV. Required columns: N, P, K, and a crop/group field.</p>
+        </div>
+        <form method="get" class="d-flex gap-2 align-items-center">
+          <label class="form-label mb-0" for="unit">Reported unit</label>
+          <select class="form-select" id="unit" name="unit" onchange="this.form.submit()">
+            {% for unit in units %}<option value="{{ unit }}" {% if unit == selected_unit %}selected{% endif %}>{{ unit }}</option>{% endfor %}
+          </select>
+        </form>
+      </div>
+      <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data" class="row g-3 mt-2 align-items-end">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="col-lg-5"><label class="form-label" for="dataset">CSV file</label><input class="form-control" id="dataset" type="file" name="dataset" accept=".csv" required></div>
+        <div class="col-lg-4"><label class="form-label" for="unit_override">Verified unit (if missing from CSV)</label><input class="form-control" id="unit_override" name="unit_override" placeholder="Only enter after checking source"></div>
+        <div class="col-lg-3"><button class="btn btn-primary w-100" type="submit">Upload and analyze</button></div>
+      </form>
+      <form action="{{ url_for('reset') }}" method="post" class="mt-2" onsubmit="return confirm('Return to the synthetic demonstration dataset?');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="btn btn-sm btn-outline-secondary" type="submit">Reset to demo dataset</button>
+      </form>
+    </div>
+  </section>
+
+  {% if dashboard.unit_warning %}<div class="alert alert-warning">The source does not state a unit. Values are shown as reported. Verify the original dataset documentation before comparing values across studies.</div>{% endif %}
+
+  <section class="mb-4">
+    <h2 class="h4 mb-3">Dataset summary</h2>
+    <div class="row g-3">
+      <div class="col-6 col-lg-3"><div class="metric-card"><span>Valid records</span><strong>{{ dashboard.valid_rows }}</strong></div></div>
+      <div class="col-6 col-lg-3"><div class="metric-card"><span>Crop groups</span><strong>{{ dashboard.crop_count }}</strong></div></div>
+      <div class="col-6 col-lg-3"><div class="metric-card"><span>Original records</span><strong>{{ dashboard.raw_rows }}</strong></div></div>
+      <div class="col-6 col-lg-3"><div class="metric-card"><span>Rows removed</span><strong>{{ dashboard.removed_rows }}</strong></div></div>
+    </div>
+  </section>
+
+  <section class="mb-4">
+    <h2 class="h4 mb-3">NPK distributions</h2>
+    <div class="card panel-card"><div class="card-body">{{ dashboard.distribution_chart|safe }}</div></div>
+  </section>
+
+  <section class="mb-4">
+    <h2 class="h4 mb-3">Correlation heatmap</h2>
+    <div class="card panel-card"><div class="card-body">{{ dashboard.correlation_chart|safe }}</div></div>
+    <div class="interpretation-card mt-3"><strong>Engineering interpretation:</strong> {{ dashboard.engineering_interpretation }}</div>
+  </section>
+
+  <section class="mb-4">
+    <h2 class="h4 mb-3">Animated crop-group comparison</h2>
+    <div class="card panel-card"><div class="card-body">{{ dashboard.animation_chart|safe }}</div></div>
+    <p class="small text-secondary mt-2">The animation compares group means. Group differences do not identify optimal nutrient rates.</p>
+  </section>
+
+  <section class="row g-3 mb-4">
+    <div class="col-lg-6"><div class="card panel-card h-100"><div class="card-body"><h2 class="h5">NPK descriptive statistics</h2>{{ dashboard.stats_table|safe }}</div></div></div>
+    <div class="col-lg-6"><div class="card panel-card h-100"><div class="card-body"><h2 class="h5">Pairwise ratio summary by crop group</h2>{{ dashboard.ratio_table|safe }}</div></div></div>
+  </section>
+  <section class="card panel-card mb-4"><div class="card-body"><h2 class="h5">Sample of analyzed records</h2>{{ dashboard.sample_table|safe }}</div></section>
+  <div class="alert alert-info">Ratios and correlations describe recorded patterns. They do not establish biological synergy, causal relationships, fertilizer recommendations, or optimal application rates.</div>
+{% endif %}
+{% endblock %}

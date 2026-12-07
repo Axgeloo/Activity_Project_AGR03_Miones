@@ -1,0 +1,246 @@
+:root {
+    --navy: #16324f;
+    --blue: #1769aa;
+    --pale: #edf5fb;
+    --ink: #1d2939;
+}
+
+body {
+    background: #f5f7fa;
+    color: var(--ink);
+}
+
+.app-nav {
+    background: var(--navy);
+}
+
+.hero {
+    background: linear-gradient(120deg, #e7f2fb, #f7fafc);
+    border: 1px solid #dce9f4;
+}
+
+.hero h1 {
+    color: var(--navy);
+}
+
+.hero-home {
+    position: relative;
+    overflow: hidden;
+}
+
+.eyebrow {
+    color: var(--blue);
+    letter-spacing: .12em;
+    font-size: .75rem;
+    font-weight: 800;
+}
+
+.panel-card,
+.metric-card,
+.note-card,
+.auth-card {
+    border: 0;
+    border-radius: 1rem;
+    box-shadow: 0 3px 14px rgba(16, 24, 40, .06);
+    background: #fff;
+}
+
+.metric-card {
+    padding: 1.1rem;
+    height: 100%;
+    border: 1px solid #e5eaf0;
+}
+
+.metric-card span {
+    display: block;
+    color: #667085;
+    font-size: .9rem;
+}
+
+.metric-card strong {
+    display: block;
+    color: var(--navy);
+    font-size: 1.8rem;
+}
+
+.note-card {
+    border-left: 5px solid #d69b36;
+}
+
+.interpretation-card {
+    background: #edf5fb;
+    border-left: 4px solid var(--blue);
+    border-radius: .75rem;
+    padding: 1rem 1.1rem;
+    line-height: 1.55;
+}
+
+.feature-tile {
+    height: 100%;
+    background: #fff;
+    border: 1px solid #e5eaf0;
+    border-radius: 1rem;
+    padding: 1.25rem;
+    box-shadow: 0 3px 14px rgba(16, 24, 40, .04);
+}
+
+.feature-number {
+    display: inline-flex;
+    width: 2.2rem;
+    height: 2.2rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--pale);
+    color: var(--blue);
+    font-weight: 800;
+    margin-bottom: .8rem;
+}
+
+.auth-shell {
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem 0;
+}
+
+.auth-card {
+    width: min(100%, 980px);
+    display: grid;
+    grid-template-columns:  .9fr 1.1fr;
+    overflow: hidden;
+}
+
+.auth-side {
+    position: relative;
+    min-height: 520px;
+    padding: 3rem 2.5rem;
+    color: #fff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-side-register {
+    background: linear-gradient(145deg, #16324f, #1769aa);
+}
+
+.auth-side-login {
+    background: linear-gradient(145deg, #24466a, #26808a);
+}
+
+.auth-side p,
+.auth-side h1,
+.auth-side .eyebrow {
+    position: relative;
+    z-index: 2;
+}
+
+.auth-side .eyebrow {
+    color: rgba(255, 255, 255, .72);
+}
+
+.auth-form-wrap {
+    padding: 3rem clamp(1.5rem, 5vw, 4rem);
+    align-self: center;
+}
+
+.auth-orbit {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, .23);
+    border-radius: 50%;
+    animation: orbit-float 8s ease-in-out infinite alternate;
+}
+
+.orbit-one {
+    width: 280px;
+    height: 280px;
+    right: -100px;
+    bottom: -70px;
+}
+
+.orbit-two {
+    width: 180px;
+    height: 180px;
+    right: 20px;
+    bottom: 80px;
+    animation-delay: -3s;
+}
+
+.animate-in,
+.page-enter {
+    animation: fade-up .55s ease-out both;
+}
+
+.signed-out-body {
+    background: linear-gradient(135deg, #edf5fb, #f7fafc);
+}
+
+.signed-out-card {
+    max-width: 560px;
+    background: #fff;
+    border-radius: 1.5rem;
+    padding: clamp(2rem, 6vw, 4rem);
+    box-shadow: 0 12px 40px rgba(16, 24, 40, .09);
+}
+
+.signout-check {
+    width: 4.5rem;
+    height: 4.5rem;
+    margin: 0 auto 1.2rem;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: #198754;
+    border-radius: 50%;
+    font-size: 2rem;
+    animation: check-pop .6s cubic-bezier(.2, .9, .25, 1.3) both;
+}
+
+.table {
+    font-size: .9rem;
+    vertical-align: middle;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+code {
+    color: #9b3151;
+}
+
+footer {
+    border-top: 1px solid #e5eaf0;
+}
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes orbit-float {
+    from { transform: translate(0, 0) rotate(0deg); }
+    to { transform: translate(-16px, -20px) rotate(18deg); }
+}
+
+@keyframes check-pop {
+    from { opacity: 0; transform: scale(.5) rotate(-25deg); }
+    to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@media (max-width: 767.98px) {
+    .auth-card { grid-template-columns: 1fr; }
+    .auth-side { min-height: 250px; padding: 2rem; }
+    .auth-form-wrap { padding: 2rem 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
